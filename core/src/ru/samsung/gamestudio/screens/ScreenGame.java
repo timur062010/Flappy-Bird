@@ -85,6 +85,12 @@ public class ScreenGame implements Screen {
                         t.increaseSpeed();
                     }
                 }
+
+                if (gamePoints % 20 == 0) {
+                    for (Tube t: tubes) {
+                        t.enableFloating();
+                    }
+                }
             }
         }
 

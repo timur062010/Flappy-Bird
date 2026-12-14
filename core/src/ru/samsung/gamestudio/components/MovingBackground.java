@@ -10,7 +10,7 @@ public class MovingBackground {
     Texture texture;
 
     float texture1X, texture2X;
-    int speed = 3;
+    int speed = 4;
 
     public MovingBackground(String pathToTexture) {
         texture1X = 0;
@@ -23,7 +23,7 @@ public class MovingBackground {
     }
 
     public void resetSpeed() {
-        speed = 3;
+        speed = 4;
     }
     public void move(float delta) {
         float step = speed * delta * 60f;

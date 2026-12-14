@@ -48,7 +48,7 @@ public class Bird {
     }
     public void setY(int y) {
         this.y = y;
-        this.velocityY = 0; // сбрасываем скорость падения при рестарте
+        this.velocityY = 0;
     }
 
     public void onClick() {

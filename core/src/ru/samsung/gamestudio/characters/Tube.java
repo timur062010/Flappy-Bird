@@ -21,7 +21,9 @@ public class Tube {
 
     boolean isPointReceived;
 
-    int speed = 6;
+    int speed = 7;
+    float verticalSpeed = 0;
+    int direction = 1;
     final int width = 200;
     final int height = 700;
     int gapHeight = 400;
@@ -43,6 +45,8 @@ public class Tube {
     public void increaseSpeed() {
         speed += 1;
     }
+
+    public void enableFloating() {verticalSpeed += 1.5f;}
     public void draw(Batch batch) {
         batch.draw(textureUpperTube, x, gapY + gapHeight / 2, width, height);
         batch.draw(textureDownTube, x, gapY - gapHeight / 2 - height, width, height);
@@ -55,6 +59,21 @@ public class Tube {
             x = SCR_WIDTH + distanceBetweenTubes;
             gapY = gapHeight / 2 + padding + random.nextInt(SCR_HEIGHT - 2 * (padding + gapHeight / 2));
         }
+        if (verticalSpeed > 0) {
+            gapY += direction * verticalSpeed * delta * 60f;
+
+            int minGapY = gapHeight / 2 + padding;
+            int maxGapY = SCR_HEIGHT - (gapHeight / 2 + padding);
+
+            if (gapY >= maxGapY) {
+                gapY = maxGapY;
+                direction = -1;
+            } else if (gapY <= minGapY) {
+                gapY = minGapY;
+                direction = 1;
+            }
+        }
+
     }
 
     public boolean isHit(Bird bird) {
